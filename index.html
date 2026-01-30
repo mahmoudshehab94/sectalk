@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Sectalk</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b0f14">
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121823;
+      --text:#e6e8ee;
+      --muted:#aab0bd;
+      --line:#243044;
+      --blue:#1a73e8;
+      --btn:#1b2a41;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .container{
+      max-width:860px;
+      margin:0 auto;
+      padding:14px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 0 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .badge{
+      width:34px;height:34px;border-radius:12px;
+      background:linear-gradient(135deg,#1a73e8,#8ab4f8);
+      display:grid;place-items:center;
+      color:#fff;font-weight:900;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+    }
+    .left, .right{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    label{
+      font-size:12px;
+      color:var(--muted);
+    }
+    select{
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:12px;
+      outline:none;
+      font-size:14px;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .btn.primary{
+      background:var(--btn);
+      border-color:transparent;
+    }
+    .icon-btn{
+      width:42px;
+      height:42px;
+      padding:0;
+      border-radius:12px;
+      font-size:18px;
+    }
+
+    .pane{
+      padding:12px;
+    }
+    .label{
+      font-size:12px;
+      color:var(--muted);
+      margin:2px 0 8px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .label .small{
+      font-size:12px;
+      color:var(--muted);
+      opacity:.9;
+      white-space:nowrap;
+    }
+    textarea{
+      width:100%;
+      min-height:160px;
+      resize:vertical;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--text);
+      border-radius:12px;
+      padding:12px;
+      font-size:16px;
+      line-height:1.45;
+      outline:none;
+    }
+    .midbar{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,.12);
+    }
+    .swap{
+      width:46px;height:46px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--text);
+      cursor:pointer;
+      font-size:18px;
+    }
+    footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      margin-top:12px;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(8px);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s ease;
+      font-size:13px;
+    }
+    .toast.show{opacity:1}
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:10px;
+      text-align:center;
+    }
+    @media(max-width:430px){
+      textarea{min-height:150px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge">S</div>
+        <div>Sectalk</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="left">
+          <label>Cipher language:</label>
+          <select id="lang">
+            <option value="auto" selected>Auto detect</option>
+            <option value="ar">Arabic</option>
+            <option value="en">English</option>
+            <option value="de">German</option>
+            <option value="num">Numbers</option>
+          </select>
+        </div>
+
+        <div class="right">
+          <button class="btn" id="clearAll" title="Clear all" aria-label="Clear all">✖ Clear</button>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="label">
+          <span>Input (live)</span>
+          <span style="display:flex;gap:8px;align-items:center;">
+            <span class="small" id="autoStatus">Auto</span>
+            <button class="btn primary icon-btn" id="copyInput" title="Copy input" aria-label="Copy input">📋</button>
+          </span>
+        </div>
+        <textarea id="input" placeholder="Type or paste here..."></textarea>
+      </div>
+
+      <div class="midbar">
+        <button class="swap" id="swap" title="Swap input/output" aria-label="Swap">⇅</button>
+      </div>
+
+      <div class="pane">
+        <div class="label">
+          <span>Output</span>
+          <span style="display:flex;gap:8px;align-items:center;">
+            <span class="small" id="outStatus">—</span>
+            <button class="btn primary icon-btn" id="copyOutput" title="Copy output" aria-label="Copy output">📋</button>
+          </span>
+        </div>
+        <textarea id="output" readonly placeholder="Result will appear here..."></textarea>
+      </div>
+    </div>
+
+    <div class="hint">If input starts with <b>ST1:</b> it will decrypt automatically. Otherwise it encrypts.</div>
+    <footer>created by - Youmim</footer>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

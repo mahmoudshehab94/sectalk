@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Gradient -->
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a73e8"/>
+      <stop offset="100%" stop-color="#8ab4f8"/>
+    </linearGradient>
+
+    <!-- Soft shadow -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="20" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect
+    x="16" y="16"
+    width="480" height="480"
+    rx="110"
+    fill="#0b0f14"
+  />
+
+  <!-- Inner circle -->
+  <circle
+    cx="256" cy="256"
+    r="170"
+    fill="url(#g)"
+    filter="url(#shadow)"
+  />
+
+  <!-- Letter S -->
+  <text
+    x="256"
+    y="320"
+    text-anchor="middle"
+    font-size="260"
+    font-weight="800"
+    font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial"
+    fill="#ffffff">
+    S
+  </text>
+</svg>
